@@ -92,6 +92,13 @@ assert_output() {
 	assert_output "default terminal -e argument"
 }
 
+@test "passes an empty command as is" {
+	export XDG_DATA_HOME="$BATS_TEST_DIRNAME/data/preferred"
+	run timeout 5 "$XTE" --print-cmd=';;' "" argument
+	assert_success
+	assert_output "echo;;preferred;;terminal;;-e;;;;argument"
+}
+
 @test "deals with large desktop entries" {
 	export XDG_DATA_DIRS="$BATS_TEST_DIRNAME/data/huge"
 	run "$XTE"
