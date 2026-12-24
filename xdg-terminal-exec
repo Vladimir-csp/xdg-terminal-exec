@@ -1310,7 +1310,7 @@ while [ "$#" -gt "0" ]; do
 		debug "set XTE__PRINT_DELIMITER=$XTE__PRINT_DELIMITER"
 		shift
 		;;
-	[!-]*)
+	'' | [!-]*)
 		debug "found non-option $1"
 		break
 		;;
